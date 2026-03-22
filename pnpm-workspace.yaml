@@ -1,0 +1,14 @@
+onlyBuiltDependencies:
+  - /
+  - '@'
+  - '@nestjs/core'
+  - a
+  - e
+  - g
+  - i
+  - m
+  - n
+  - p
+  - r
+  - s
+  - unrs-resolver
