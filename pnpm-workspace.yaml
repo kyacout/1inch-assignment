@@ -2,6 +2,7 @@ onlyBuiltDependencies:
   - /
   - '@'
   - '@nestjs/core'
+  - '@scarf/scarf'
   - a
   - e
   - g

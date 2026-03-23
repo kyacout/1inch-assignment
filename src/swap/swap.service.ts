@@ -1,5 +1,6 @@
 import {
   Injectable,
+  Logger,
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
@@ -10,12 +11,17 @@ import { WETH } from '../common/constants/addresses';
 
 @Injectable()
 export class SwapService {
+  private readonly logger = new Logger(SwapService.name);
+
   constructor(
     private readonly uniswapV2: UniswapV2Service,
     private readonly math: UniswapV2MathService,
   ) {}
 
   async getReturn(fromToken: string, toToken: string, amountIn: string) {
+    this.logger.log(
+      `Swap quote: ${fromToken} → ${toToken}, amountIn: ${amountIn}`,
+    );
     if (fromToken === toToken)
       throw new BadRequestException('Tokens must differ');
 
@@ -34,6 +40,9 @@ export class SwapService {
     }
 
     // Fallback: route through WETH
+    this.logger.log(
+      `No direct pair, routing through WETH: ${fromToken} → WETH → ${toToken}`,
+    );
     return this.getReturnViaWeth(fromToken, toToken, amount);
   }
 
